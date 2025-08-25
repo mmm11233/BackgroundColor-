@@ -7,13 +7,31 @@
 
 import SwiftUI
 
+struct ButtonModifier: ViewModifier {
+    var isEnabled: Bool
+    
+    func body(content: Content) -> some View {
+        content
+            .font(.headline)
+            .padding()
+            .background(isEnabled ? Color.green : Color.gray)
+            .foregroundColor(.white)
+            .cornerRadius(10)
+    }
+}
+
 struct ContentView: View {
+    @State private var isEnabled = true
+    
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        VStack(spacing: 20) {
+            Button("Press Me") {
+                print("Button tapped")
+            }
+            .modifier(ButtonModifier(isEnabled: isEnabled))
+            
+            Toggle("Enable Button", isOn: $isEnabled)
+                .padding()
         }
         .padding()
     }
@@ -22,3 +40,5 @@ struct ContentView: View {
 #Preview {
     ContentView()
 }
+
+
